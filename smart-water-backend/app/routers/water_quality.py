@@ -1,10 +1,11 @@
 from fastapi import APIRouter
 from datetime import datetime, timedelta
 import random
+from app.schemas import StationQuality, WaterQualityCurrent, WaterQualityTrend
 
 router = APIRouter()
 
-@router.get("/current")
+@router.get("/current", response_model=WaterQualityCurrent)
 def get_current_quality():
     """获取当前水质数据"""
     return {
@@ -16,7 +17,7 @@ def get_current_quality():
         "temperature": round(random.uniform(15, 25), 1)
     }
 
-@router.get("/stations")
+@router.get("/stations", response_model=list[StationQuality])
 def get_stations_quality():
     """获取各监测站水质数据"""
     stations = ["一水厂", "二水厂", "三水厂", "东区泵站", "西区泵站", "南区泵站"]
@@ -34,7 +35,7 @@ def get_stations_quality():
         })
     return data
 
-@router.get("/trend")
+@router.get("/trend", response_model=WaterQualityTrend)
 def get_quality_trend():
     """获取水质指标趋势"""
     hours = 24

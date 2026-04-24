@@ -20,7 +20,7 @@ const Settings: React.FC = () => {
         <Col span={12}>
           <Card title="系统设置" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
             <Form form={form} layout="vertical" onFinish={onFinish}>
-              <Form.Item label="系统名称" name="systemName" initialValue="智慧水务监控管理系统">
+              <Form.Item label="系统名称" name="systemName" initialValue="智水云控平台">
                 <Input />
               </Form.Item>
               <Form.Item label="数据刷新间隔(秒)" name="refreshInterval" initialValue={5}>

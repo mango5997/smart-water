@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from datetime import datetime, timedelta
 import random
+from app.schemas import AlertRecord, CreateAlertRequest, DeleteResponse
 
 router = APIRouter()
 
@@ -40,7 +41,7 @@ def init_alerts():
 # 初始化数据
 init_alerts()
 
-@router.get("/")
+@router.get("/", response_model=list[AlertRecord])
 def get_alerts(level: str = "all", status: str = "all"):
     """获取告警列表"""
     filtered = alerts_db
@@ -50,7 +51,7 @@ def get_alerts(level: str = "all", status: str = "all"):
         filtered = [a for a in filtered if a["status"] == status]
     return filtered
 
-@router.put("/{alert_id}/process")
+@router.put("/{alert_id}/process", response_model=AlertRecord)
 def process_alert(alert_id: int):
     """处理告警"""
     for alert in alerts_db:
@@ -59,7 +60,7 @@ def process_alert(alert_id: int):
             return alert
     raise HTTPException(status_code=404, detail="告警不存在")
 
-@router.delete("/{alert_id}")
+@router.delete("/{alert_id}", response_model=DeleteResponse)
 def delete_alert(alert_id: int):
     """删除告警"""
     global alerts_db
@@ -69,13 +70,13 @@ def delete_alert(alert_id: int):
             return {"message": "删除成功"}
     raise HTTPException(status_code=404, detail="告警不存在")
 
-@router.post("/")
-def create_alert(alert: dict):
+@router.post("/", response_model=AlertRecord)
+def create_alert(alert: CreateAlertRequest):
     """创建新告警"""
     new_id = max([a["id"] for a in alerts_db]) + 1 if alerts_db else 1
     new_alert = {
         "id": new_id,
-        **alert,
+        **alert.model_dump(),
         "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "status": "未处理"
     }

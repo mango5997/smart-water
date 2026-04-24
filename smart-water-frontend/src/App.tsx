@@ -65,7 +65,7 @@ const App: React.FC = () => {
       <Layout style={{ background: 'var(--bg-dark)' }}>
         <Header style={{ padding: '0 24px', background: 'var(--bg-card)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color)' }}>
           <div>
-            <div style={{ fontSize: 20 }}>智慧水务监控管理系统</div>
+            <div style={{ fontSize: 20 }}>智水云控平台</div>
             <div style={{ color: 'var(--text-secondary)', fontSize: 13 }}>{pageTitle}</div>
           </div>
           <span style={{ color: 'var(--text-secondary)' }}>{currentTime}</span>

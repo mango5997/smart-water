@@ -3,23 +3,7 @@ import { Row, Col, Card, Table, Tag, Spin, Alert } from 'antd'
 import ReactECharts from 'echarts-for-react'
 import { DeploymentUnitOutlined, WarningOutlined, CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons'
 import api from '../lib/api'
-
-interface PipeSegment {
-  id: number
-  name: string
-  length: number
-  pressure: number
-  flow: number
-  status: string
-  lastUpdate: string
-}
-
-interface DeviceStatus {
-  name: string
-  total: number
-  online: number
-  offline: number
-}
+import type { DeviceStatus, PipeSegment } from '../lib/types'
 
 const Network: React.FC = () => {
   const [loading, setLoading] = useState(true)

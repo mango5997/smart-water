@@ -3,28 +3,11 @@ import { Row, Col, Card, Statistic, Table, Tag, Spin, Alert } from 'antd'
 import ReactECharts from 'echarts-for-react'
 import { ExperimentOutlined, AlertOutlined, DashboardOutlined } from '@ant-design/icons'
 import api from '../lib/api'
-
-interface StatsData {
-  totalFlow: number
-  avgPressure: number
-  waterQuality: string
-  alertCount: number
-  onlineDevices: number
-  totalDevices: number
-}
-
-interface AlertItem {
-  id: number
-  station: string
-  level: string
-  message: string
-  time: string
-  status: string
-}
+import type { DashboardAlert, DashboardStats } from '../lib/types'
 
 const Dashboard: React.FC = () => {
   const [loading, setLoading] = useState(true)
-  const [stats, setStats] = useState<StatsData>({
+  const [stats, setStats] = useState<DashboardStats>({
     totalFlow: 0,
     avgPressure: 0,
     waterQuality: '优',
@@ -32,7 +15,7 @@ const Dashboard: React.FC = () => {
     onlineDevices: 0,
     totalDevices: 0
   })
-  const [alerts, setAlerts] = useState<AlertItem[]>([])
+  const [alerts, setAlerts] = useState<DashboardAlert[]>([])
   const [flowData, setFlowData] = useState<any>({})
   const [pressureData, setPressureData] = useState<any>({})
   const [error, setError] = useState('')

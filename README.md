@@ -1,6 +1,19 @@
-# 智慧水务监控大屏系统
+# 智水云控平台
 
-> 基于 React + FastAPI 的智慧水务监控管理系统
+> 基于 React + FastAPI 的智水云控平台
+
+## 项目简介
+
+智水云控平台是一个面向智慧水务场景的监控管理演示系统，覆盖水务调度中心常见的实时监控、水质分析、管网状态和告警处理流程。当前版本适合作为原型评审、课程作业、作品集展示和后续工程化演进基础。
+
+## 项目截图
+
+截图文件建议放在 `docs/assets/screenshots/` 目录。运行项目后推荐补充：
+
+- `dashboard.png`：监控大屏
+- `water-quality.png`：水质监测
+- `network.png`：管网监测
+- `alerts.png`：告警管理
 
 ## 项目结构
 
@@ -13,7 +26,11 @@ docs/                     # 项目文档
 ## 项目文档
 
 - 设计文档: [docs/PROJECT_DESIGN.md](docs/PROJECT_DESIGN.md)
+- API 文档: [docs/API.md](docs/API.md)
+- 数据模型规划: [docs/DATA_MODEL.md](docs/DATA_MODEL.md)
 - 版本路线图: [docs/ROADMAP.md](docs/ROADMAP.md)
+- v0.1.0 发布说明: [docs/releases/v0.1.0-demo.md](docs/releases/v0.1.0-demo.md)
+- v0.2.0 Issue 拆分: [docs/GITHUB_ISSUES_V0.2.md](docs/GITHUB_ISSUES_V0.2.md)
 
 ## 当前版本
 

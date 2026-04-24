@@ -3,28 +3,11 @@ import { Row, Col, Card, Table, Tag, Spin, Alert } from 'antd'
 import ReactECharts from 'echarts-for-react'
 import { ExperimentOutlined, FireOutlined } from '@ant-design/icons'
 import api from '../lib/api'
-
-interface QualityData {
-  ph: number
-  turbidity: number
-  residualChlorine: number
-  ammoniaNitrogen: number
-  dissolvedOxygen: number
-  temperature: number
-}
-
-interface StationQuality {
-  station: string
-  ph: number
-  turbidity: number
-  residualChlorine: number
-  ammoniaNitrogen: number
-  level: string
-}
+import type { StationQuality, WaterQualityCurrent } from '../lib/types'
 
 const WaterQuality: React.FC = () => {
   const [loading, setLoading] = useState(true)
-  const [currentQuality, setCurrentQuality] = useState<QualityData>({
+  const [currentQuality, setCurrentQuality] = useState<WaterQualityCurrent>({
     ph: 7.0, turbidity: 0.5, residualChlorine: 1.0, ammoniaNitrogen: 0.5, dissolvedOxygen: 8.0, temperature: 20
   })
   const [stationQuality, setStationQuality] = useState<StationQuality[]>([])

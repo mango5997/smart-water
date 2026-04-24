@@ -1,6 +1,6 @@
-# 智慧水务监控系统版本演进路线图
+# 智水云控平台版本演进路线图
 
-本文档用于记录 SmartWater Monitor 从演示原型逐步演进为更完整工程项目的规划。适合在 GitHub 上配合 Issue、里程碑、Release Notes 持续更新。
+本文档用于记录 SmartWater CloudOps 从演示原型逐步演进为更完整工程项目的规划。适合在 GitHub 上配合 Issue、里程碑、Release Notes 持续更新。
 
 ## 1. 当前版本定位
 

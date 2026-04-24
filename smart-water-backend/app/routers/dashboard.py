@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from datetime import datetime, timedelta
 import random
+from app.schemas import DashboardAlert, DashboardStats, TimeSeries
 
 router = APIRouter()
 
@@ -16,7 +17,7 @@ def generate_values(base, variance, count):
     """生成随机数值序列"""
     return [round(base + random.uniform(-variance, variance), 2) for _ in range(count)]
 
-@router.get("/stats")
+@router.get("/stats", response_model=DashboardStats)
 def get_stats():
     """获取监控大屏统计数据"""
     return {
@@ -28,7 +29,7 @@ def get_stats():
         "totalDevices": 200
     }
 
-@router.get("/alerts")
+@router.get("/alerts", response_model=list[DashboardAlert])
 def get_alerts():
     """获取实时告警列表"""
     stations = ["东区泵站", "西区泵站", "南区泵站", "北区泵站", "中和泵站", "一水厂", "二水厂", "三水厂"]
@@ -55,7 +56,7 @@ def get_alerts():
         })
     return alerts
 
-@router.get("/flow-chart")
+@router.get("/flow-chart", response_model=TimeSeries)
 def get_flow_chart():
     """获取供水流量趋势数据"""
     hours = 24
@@ -64,7 +65,7 @@ def get_flow_chart():
         "value": generate_values(4500, 1000, hours)
     }
 
-@router.get("/pressure-chart")
+@router.get("/pressure-chart", response_model=TimeSeries)
 def get_pressure_chart():
     """获取管网压力分布数据"""
     hours = 24

@@ -2,23 +2,14 @@ import { useState, useEffect } from 'react'
 import { Row, Col, Card, Table, Tag, Button, Select, Space, Statistic, Modal, Alert } from 'antd'
 import { AlertOutlined, WarningOutlined, ExclamationCircleOutlined, DeleteOutlined, CheckOutlined } from '@ant-design/icons'
 import api from '../lib/api'
-
-interface AlertItem {
-  id: number
-  station: string
-  level: string
-  message: string
-  time: string
-  status: string
-  type: string
-}
+import type { AlertRecord } from '../lib/types'
 
 const Alerts: React.FC = () => {
   const [loading, setLoading] = useState(true)
-  const [alerts, setAlerts] = useState<AlertItem[]>([])
+  const [alerts, setAlerts] = useState<AlertRecord[]>([])
   const [filterLevel, setFilterLevel] = useState<string>('all')
   const [filterStatus, setFilterStatus] = useState<string>('all')
-  const [selectedAlert, setSelectedAlert] = useState<AlertItem | null>(null)
+  const [selectedAlert, setSelectedAlert] = useState<AlertRecord | null>(null)
   const [error, setError] = useState('')
 
   const fetchData = async () => {
@@ -111,7 +102,7 @@ const Alerts: React.FC = () => {
       title: '操作',
       key: 'action',
       width: 150,
-      render: (_: any, record: AlertItem) => (
+      render: (_: any, record: AlertRecord) => (
         <Space>
           {record.status === '未处理' && (
             <Button type="link" size="small" onClick={() => handleProcess(record.id)}>

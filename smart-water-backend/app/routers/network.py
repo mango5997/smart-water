@@ -1,10 +1,11 @@
 from fastapi import APIRouter
 from datetime import datetime
 import random
+from app.schemas import DeviceStatus, PipeSegment, PressureMap
 
 router = APIRouter()
 
-@router.get("/pipes")
+@router.get("/pipes", response_model=list[PipeSegment])
 def get_pipes():
     """获取管网监测数据"""
     pipe_names = ["主干管A段", "主干管B段", "东区支管", "西区支管", "南区支管", "北区支管", "中和支管", "一水厂管线", "二水厂管线", "三水厂管线"]
@@ -23,7 +24,7 @@ def get_pipes():
         })
     return data
 
-@router.get("/devices")
+@router.get("/devices", response_model=list[DeviceStatus])
 def get_devices():
     """获取设备状态统计"""
     return [
@@ -34,7 +35,7 @@ def get_devices():
         {"name": "水质监测仪", "total": 36, "online": 35, "offline": 1}
     ]
 
-@router.get("/pressure-map")
+@router.get("/pressure-map", response_model=PressureMap)
 def get_pressure_map():
     """获取管网压力热力图数据"""
     stations = ["一水厂", "二水厂", "三水厂", "东区泵站", "西区泵站", "南区泵站"]
