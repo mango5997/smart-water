@@ -1,0 +1,33 @@
+services:
+  backend:
+    build: 
+      context: ./smart-water-backend
+      dockerfile: Dockerfile
+    container_name: smart-water-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./smart-water-frontend
+      dockerfile: Dockerfile
+    container_name: smart-water-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_TARGET=http://backend:8000
+    restart: unless-stopped
+
+networks:
+  default:
+    name: smart-water-network
